@@ -328,7 +328,7 @@ function(rocm_write_package_deps CONFIG_TEMPLATE)
 endfunction()
 
 function(rocm_export_targets)
-    set(options)
+    set(options FORTRAN_CONFIG)
     set(oneValueArgs NAMESPACE EXPORT NAME COMPATIBILITY PREFIX)
     set(multiValueArgs TARGETS DEPENDS INCLUDE STATIC_DEPENDS)
 
@@ -402,6 +402,16 @@ function(rocm_export_targets)
             rocm_write_package_template_function(${CONFIG_TEMPLATE} set ${NAME}_LIBRARIES ${PARSE_TARGETS})
             rocm_write_package_template_function(${CONFIG_TEMPLATE} set ${NAME}_LIBRARY ${PARSE_TARGETS})
         endforeach()
+    endif()
+
+    # With FORTRAN_CONFIG, optionally include the Fortran bindings, a separate
+    # config package in a sibling directory. After the targets, which the Fortran
+    # target links.
+    if(PARSE_FORTRAN_CONFIG)
+        set(FORTRAN_PACKAGE_NAME ${PACKAGE_NAME_LOWER}-fortran)
+        rocm_write_package_template_function(
+            ${CONFIG_TEMPLATE} include
+            "\"\${CMAKE_CURRENT_LIST_DIR}/../${FORTRAN_PACKAGE_NAME}/${FORTRAN_PACKAGE_NAME}-config.cmake\"" OPTIONAL)
     endif()
 
     rocm_configure_package_config_file(

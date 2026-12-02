@@ -52,6 +52,12 @@ Install targets into the appropriate directory. Unless COMPONENT is specified, l
         [TARGETS <targets>...]
         [DEPENDS [PACKAGE <package-name>]...]
         [STATIC_DEPENDS [PACKAGE <package-name>]...]
+        [FORTRAN_CONFIG]
     )
 
 Export the installed targets so they can be consumed with ``find_package``.
+
+With ``FORTRAN_CONFIG``, the generated ``<package>-config.cmake`` also includes
+``../<package>-fortran/<package>-fortran-config.cmake``, relative to its own directory, if it
+exists, after the targets. ``find_package(<package>)`` then also loads the package's
+Fortran bindings when they are installed.
