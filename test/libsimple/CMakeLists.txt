@@ -36,7 +36,8 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/lib)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/bin)
 
 add_library(simple simple.cpp)
-rocm_set_soversion(simple 1.1.2)
+set(SIMPLE_SOVERSION 1.1.2 CACHE STRING "SOVERSION passed to rocm_set_soversion")
+rocm_set_soversion(simple ${SIMPLE_SOVERSION})
 
 add_executable(simple-main main.cpp)
 target_link_libraries(simple-main simple)
