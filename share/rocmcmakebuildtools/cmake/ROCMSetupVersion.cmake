@@ -78,11 +78,12 @@ function(rocm_get_build_info OUTPUT DELIM)
 endfunction()
 
 function(rocm_version_regex_parse REGEX OUTPUT_VARIABLE INPUT)
-    string(REGEX REPLACE ${REGEX} "\\1" OUTPUT "${INPUT}")
-    if("${OUTPUT}" STREQUAL "${INPUT}")
-        rocm_set_parent(${OUTPUT_VARIABLE} 0)
+    # Check for a match explicitly: comparing the REGEX REPLACE result against the input
+    # misreads a bare "3" as "no match" since the capture is the whole string.
+    if("${INPUT}" MATCHES "${REGEX}")
+        rocm_set_parent(${OUTPUT_VARIABLE} ${CMAKE_MATCH_1})
     else()
-        rocm_set_parent(${OUTPUT_VARIABLE} ${OUTPUT})
+        rocm_set_parent(${OUTPUT_VARIABLE} 0)
     endif()
 endfunction()
 
