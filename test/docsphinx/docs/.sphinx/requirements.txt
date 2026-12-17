@@ -79,7 +79,7 @@ pygments==2.18.0
     #   accessible-pygments
     #   pydata-sphinx-theme
     #   sphinx
-pyjwt[crypto]==2.8.0
+pyjwt[crypto]==2.15.0
     # via pygithub
 pynacl==1.5.0
     # via pygithub
@@ -142,6 +142,7 @@ typing-extensions==4.12.2
     # via
     #   pydata-sphinx-theme
     #   pygithub
+    #   pyjwt
 urllib3==2.2.1
     # via
     #   pygithub
